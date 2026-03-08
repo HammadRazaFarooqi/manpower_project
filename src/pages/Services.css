@@ -1,0 +1,49 @@
+.services-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.service-detail-card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sdc-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.sdc-icon-wrap {
+  width: 64px; height: 64px;
+  background: color-mix(in srgb, var(--svc-color) 12%, transparent);
+  color: var(--svc-color);
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.service-detail-card:hover .sdc-icon-wrap {
+  background: var(--svc-color);
+  color: var(--white);
+}
+.sdc-header h3 { font-size: 19px; font-weight: 700; color: var(--dark); }
+.sdc-desc { font-size: 14.5px; color: var(--mid); line-height: 1.7; }
+.sdc-features {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sdc-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--dark-3);
+  font-weight: 500;
+}
+.sdc-features li svg { color: var(--primary); flex-shrink: 0; }
+
+@media (max-width: 768px) {
+  .services-detail-grid { grid-template-columns: 1fr; }
+}

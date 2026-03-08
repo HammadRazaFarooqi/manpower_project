@@ -1,0 +1,116 @@
+.job-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.job-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.job-card:hover::before { transform: scaleX(1); }
+.job-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-xl); }
+
+/* Header */
+.job-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+}
+.job-card-img {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid var(--primary-light);
+  background: var(--primary-light);
+}
+.job-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.job-card-title-area { flex: 1; min-width: 0; }
+.job-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.job-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.job-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--mid);
+}
+.job-meta-item svg { flex-shrink: 0; }
+.job-gender-badge { flex-shrink: 0; align-self: flex-start; }
+
+/* Description */
+.job-card-desc {
+  font-size: 13.5px;
+  color: var(--mid);
+  line-height: 1.65;
+}
+
+/* Details Row */
+.job-card-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid #f1f5f9;
+  border-bottom: 1px solid #f1f5f9;
+}
+.job-detail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark-3);
+  background: var(--lighter);
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+}
+.job-detail svg { color: var(--primary); }
+
+/* Footer */
+.job-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.job-card-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--mid);
+}
+.job-apply-btn {
+  gap: 4px;
+}
